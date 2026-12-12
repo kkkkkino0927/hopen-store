@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HOPEN お問い合わせ</title>
+<title>お問い合わせ – HOPEN公式ストア</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -12,30 +12,22 @@
     color: #222;
     line-height: 1.8;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-size: 28px; letter-spacing: 0.2em; text-align: center; margin-bottom: 8px; }
-  .sub { text-align: center; color: #666; font-size: 14px; margin-bottom: 40px; }
-  .notice {
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; text-align: center; }
+  h1 { font-size: 28px; letter-spacing: 0.2em; margin-bottom: 8px; }
+  .sub { color: #666; font-size: 14px; margin-bottom: 40px; }
+  .card {
     background: #fff;
     border: 1px solid #e3e3e0;
     border-radius: 8px;
-    padding: 24px;
-    margin-bottom: 24px;
+    padding: 32px 24px;
     font-size: 15px;
   }
-  .form-frame {
-    background: #fff;
-    border: 1px solid #e3e3e0;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .form-frame iframe {
-    display: block;
-    width: 100%;
-    height: 980px;
-    border: 0;
-  }
-  footer { text-align: center; color: #999; font-size: 12px; margin-top: 40px; }
+  .card h2 { font-size: 18px; margin-bottom: 20px; }
+  .qr { width: 220px; height: 220px; }
+  .account { font-weight: 600; margin-top: 12px; }
+  .hours { color: #666; font-size: 14px; }
+  .note { margin-top: 20px; text-align: left; }
+  footer { color: #999; font-size: 12px; margin-top: 40px; }
 </style>
 </head>
 <body>
@@ -43,13 +35,18 @@
   <h1>HOPEN</h1>
   <p class="sub">お問い合わせ</p>
 
-  <div class="notice">
-    <p>日頃よりHOPENをご愛顧いただき、ありがとうございます。</p>
-    <p>当オンラインストアでの販売は終了いたしました。商品に関するお問い合わせは、下記フォームよりご連絡ください。内容を確認のうえ、担当者よりご返信いたします。</p>
-  </div>
+  <div class="card">
+    <p>HOPENをご利用いただき、誠にありがとうございます。商品に関するご質問やご意見など、お気軽にお問い合わせください。</p>
 
-  <div class="form-frame">
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdLY9nXNxCsfccnuNYrHIo-rcm0NjxeRrK48kz48nnOwQQw-w/viewform?embedded=true" title="HOPEN お問い合わせフォーム">読み込んでいます…</iframe>
+    <h2 style="margin-top:32px;">LINEでのお問い合わせ</h2>
+    <img class="qr" src="line-qr.jpg" alt="LINE公式アカウント QRコード">
+    <p class="account">hopen 公式LINE</p>
+    <p class="hours">平日 10:00 - 17:00</p>
+
+    <div class="note">
+      <p><strong>LINEでのお問い合わせを推奨しております。</strong></p>
+      <p>24時間以内にご返信いたします。</p>
+    </div>
   </div>
 
   <footer>&copy; HOPEN</footer>
