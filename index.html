@@ -5,82 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOPEN | 肌を整える朝を。</title>
 <meta name="description" content="HOPENは、忙しい朝でも10秒で完了するメンズスキンケアブランドです。">
+<link rel="icon" href="favicon.png">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:#1a1a1a; background:#fff; line-height:1.8; }
-  header { text-align:center; padding:64px 20px 40px; }
-  .logo { font-size:44px; font-weight:700; letter-spacing:.35em; text-indent:.35em; }
-  .tagline { margin-top:16px; font-size:20px; font-weight:600; }
-  .sub { margin-top:8px; color:#666; font-size:14px; }
-  section { max-width:880px; margin:0 auto; padding:40px 20px; }
-  h2 { font-size:15px; letter-spacing:.3em; text-align:center; margin-bottom:28px; color:#333; }
-  .concept p { max-width:640px; margin:0 auto 16px; font-size:15px; color:#333; }
-  .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:28px; }
-  .card { text-align:center; }
-  .card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; background:#f5f5f5; }
-  .card h3 { font-size:16px; margin:16px 0 4px; }
-  .card .desc { font-size:13px; color:#666; min-height:44px; }
-  .card .price { font-size:15px; font-weight:600; margin:8px 0 14px; }
-  .btn { display:inline-block; padding:11px 30px; background:#1a1a1a; color:#fff; text-decoration:none; border-radius:999px; font-size:14px; }
-  .btn:hover { background:#444; }
-  .note { text-align:center; color:#666; font-size:13px; margin-top:28px; }
-  .contact { text-align:center; border-top:1px solid #eee; }
-  .contact img { width:180px; height:180px; }
-  .contact .hours { color:#666; font-size:13px; margin-top:10px; }
-  footer { text-align:center; padding:32px 20px 48px; color:#999; font-size:12px; border-top:1px solid #eee; }
+  body { font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:#333; background:#F9F7F3; line-height:1.9; }
+  .serif { font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; }
+  .label { font-size:12px; letter-spacing:.35em; text-transform:uppercase; color:#7F734B; }
+  header { position:absolute; top:0; left:0; right:0; z-index:10; text-align:center; padding:28px 20px; }
+  header .logo { color:#fff; font-size:28px; letter-spacing:.45em; text-indent:.45em; }
+  .hero { position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; overflow:hidden; }
+  .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero::after { content:""; position:absolute; inset:0; background:rgba(20,25,18,.45); }
+  .hero .inner { position:relative; z-index:2; padding:120px 20px 80px; }
+  .hero .label { color:#E8E2D0; }
+  .hero h1 { font-size:clamp(34px,6vw,56px); font-weight:600; margin:18px 0 14px; letter-spacing:.08em; }
+  .hero p { font-size:16px; color:#F0EBDD; }
+  .btn { display:inline-block; margin-top:34px; padding:14px 44px; background:#fff; color:#333; text-decoration:none; border-radius:999px; font-size:14px; letter-spacing:.1em; }
+  .btn.olive { background:#7F734B; color:#fff; }
+  .btn:hover { opacity:.85; }
+  section { max-width:1040px; margin:0 auto; padding:88px 24px; }
+  .sec-head { text-align:center; margin-bottom:52px; }
+  .sec-head h2 { font-size:clamp(24px,4vw,34px); font-weight:600; margin-top:12px; letter-spacing:.06em; }
+  .main-product { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .main-product img { width:100%; border-radius:12px; }
+  .main-product h3 { font-size:26px; margin:12px 0 6px; }
+  .main-product .price { font-size:20px; font-weight:600; margin:14px 0; }
+  .specs { list-style:none; margin:22px 0; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .specs li { background:#fff; border:1px solid #E7E1D3; border-radius:8px; padding:12px 16px; font-size:13px; text-align:center; }
+  .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; }
+  .card { background:#fff; border-radius:12px; padding:22px; text-align:center; }
+  .card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; background:#F4F1E9; }
+  .card .cat { font-size:11px; letter-spacing:.3em; color:#7F734B; margin-top:18px; }
+  .card h3 { font-size:16px; margin:6px 0 4px; }
+  .card .desc { font-size:13px; color:#777; min-height:50px; }
+  .card .price { font-weight:600; margin:10px 0 16px; }
+  .card .btn { margin-top:0; padding:11px 30px; }
+  .note { text-align:center; color:#888; font-size:13px; margin-top:36px; }
+  .about { text-align:center; }
+  .about p.lead { max-width:680px; margin:0 auto; font-size:15px; }
+  .values { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; margin-top:52px; }
+  .values div { background:#fff; border-radius:12px; padding:34px 26px; }
+  .values h3 { font-size:20px; letter-spacing:.15em; color:#7F734B; margin-bottom:12px; }
+  .values p { font-size:14px; color:#555; }
+  .cta { background:#7F734B; color:#fff; text-align:center; max-width:none; }
+  .cta .label { color:#E8E2D0; }
+  .cta h2 { font-size:clamp(28px,5vw,42px); margin:16px 0 10px; letter-spacing:.06em; }
+  .badges { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:44px; }
+  .badges span { border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:8px 22px; font-size:13px; }
+  .contact { text-align:center; }
+  .contact img { width:180px; height:180px; border-radius:12px; }
+  .contact .hours { color:#888; font-size:13px; margin-top:10px; }
+  footer { background:#2B2B26; color:#CFC9B8; text-align:center; padding:56px 20px 44px; }
+  footer .logo { color:#fff; font-size:24px; letter-spacing:.45em; text-indent:.45em; margin-bottom:16px; }
+  footer p { font-size:13px; }
+  footer .copy { margin-top:28px; font-size:12px; color:#8E897A; }
+  @media (max-width:720px) { .main-product { grid-template-columns:1fr; gap:32px; } section { padding:64px 20px; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">HOPEN</div>
-  <p class="tagline">肌を整える朝を。</p>
-  <p class="sub">たった10秒で完了する、新しいスキンケア体験</p>
-</header>
+<header><div class="logo serif">HOPEN</div></header>
 
-<section class="concept">
-  <h2>CONCEPT</h2>
-  <p>HOPENは、Hope（希望）とOpen（開く）を掛け合わせた名前です。忙しい毎日の中でも、朝の身支度を前向きな時間に変えたい。そんな思いから生まれたメンズスキンケアブランドです。</p>
-  <p>ホップエキスをはじめとする厳選した成分を、シンプルで続けやすい形に。洗顔から保湿まで、毎日のケアを無理なく続けられるラインアップを揃えました。</p>
-</section>
+<div class="hero">
+  <img class="bg" src="hero.jpg" alt="">
+  <div class="inner">
+    <p class="label">All-in-One Gel</p>
+    <h1 class="serif">肌を整える朝を。</h1>
+    <p>たった10秒で完了する新しいスキンケア体験。</p>
+    <a class="btn" href="#products">商品を見る</a>
+  </div>
+</div>
 
 <section>
-  <h2>PRODUCTS</h2>
+  <div class="main-product">
+    <img src="gel.jpg" alt="HOPEN オールインワンジェル 100g">
+    <div>
+      <p class="label">Skincare</p>
+      <h3 class="serif">HOPEN オールインワンジェル 100g</h3>
+      <p>化粧水・美容液・乳液・クリームの4役がこれ1本。ホップエキスをはじめとする厳選成分で、忙しい朝の肌を10秒で整えます。</p>
+      <ul class="specs">
+        <li>厳選成分6種配合</li>
+        <li>植物ヒト型セラミド配合</li>
+        <li>4役1本</li>
+        <li>国内製造</li>
+      </ul>
+      <p class="price">¥3,300（税込）</p>
+      <a class="btn olive" href="https://link.amazon/B0iORBOtH" target="_blank" rel="noopener" style="margin-top:6px;">Amazonで購入</a>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="sec-head">
+    <p class="label">Products</p>
+    <h2 class="serif">すべてのラインナップ</h2>
+  </div>
   <div class="products">
     <div class="card">
       <img src="gel.jpg" alt="HOPEN オールインワンジェル 100g">
+      <p class="cat">SKINCARE</p>
       <h3>オールインワンジェル 100g</h3>
       <p class="desc">化粧水・美容液・乳液・クリームがこれ1本。朝の10秒で保湿完了。</p>
       <p class="price">¥3,300（税込）</p>
-      <a class="btn" href="https://amzn.asia/d/08TQLf5P" target="_blank" rel="noopener">Amazonで購入</a>
+      <a class="btn olive" href="https://link.amazon/B0iORBOtH" target="_blank" rel="noopener">Amazonで購入</a>
     </div>
     <div class="card">
       <img src="wash.jpg" alt="HOPEN クリームウォッシュ 150g">
+      <p class="cat">SKINCARE</p>
       <h3>クリームウォッシュ 150g</h3>
       <p class="desc">濃密な泡で皮脂と汚れを落としながら、うるおいを守る洗顔料。</p>
       <p class="price">¥2,800（税込）</p>
-      <a class="btn" href="https://amzn.asia/d/05IWcuoD" target="_blank" rel="noopener">Amazonで購入</a>
+      <a class="btn olive" href="https://link.amazon/B05oQXeAe" target="_blank" rel="noopener">Amazonで購入</a>
     </div>
     <div class="card">
       <img src="body.jpg" alt="HOPEN 薬用 ボディウォッシュ 400mL">
+      <p class="cat">BODYCARE</p>
       <h3>薬用 ボディウォッシュ 400mL</h3>
       <p class="desc">汗とニオイの元をすっきり洗い流す、薬用ボディソープ。</p>
       <p class="price">¥3,300（税込）</p>
-      <a class="btn" href="https://www.amazon.co.jp/s?k=HOPEN+%E3%83%9C%E3%83%87%E3%82%A3%E3%82%A6%E3%82%A9%E3%83%83%E3%82%B7%E3%83%A5" target="_blank" rel="noopener">Amazonで購入</a>
+      <a class="btn olive" href="https://link.amazon/B02OGlwor" target="_blank" rel="noopener">Amazonで購入</a>
+    </div>
+    <div class="card">
+      <img src="shampoo.jpg" alt="HOPEN スカルプシャンプー 300mL">
+      <p class="cat">HAIRCARE</p>
+      <h3>スカルプシャンプー 300mL</h3>
+      <p class="desc">アミノ酸系の濃密泡とメントールの爽快感。ノンシリコン、17種の植物エキス配合。</p>
+      <p class="price">¥3,300（税込）</p>
+      <a class="btn olive" href="https://link.amazon/B05yIw3An" target="_blank" rel="noopener">Amazonで購入</a>
     </div>
   </div>
   <p class="note">公式サイトでの販売は終了いたしました。商品はAmazonにてお買い求めいただけます。</p>
 </section>
 
+<section class="about">
+  <div class="sec-head">
+    <p class="label">About Hopen</p>
+    <h2 class="serif">HOPENについて</h2>
+  </div>
+  <p class="lead">HOPENは、Hope（希望）とOpen（開く）を掛け合わせた名前です。忙しい毎日の中でも、朝の身支度を前向きな時間に変えたい。そんな思いから生まれたメンズケアブランドです。髪から全身まで、香りを揃えて毎日のケアをシンプルに。</p>
+  <div class="values">
+    <div><h3 class="serif">Simple</h3><p>続けられるシンプルさ。工程を減らし、毎日の習慣に。</p></div>
+    <div><h3 class="serif">Honest</h3><p>成分と向き合う正直さ。必要なものを、必要なだけ。</p></div>
+    <div><h3 class="serif">Essential</h3><p>本質だけを残す。生活感のないデザインと確かな使い心地。</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <p class="label">Start Your Skincare</p>
+  <h2 class="serif">まずは、1本から。</h2>
+  <p>朝の10秒が、肌と気分を整えます。</p>
+  <a class="btn" href="https://link.amazon/B0iORBOtH" target="_blank" rel="noopener">購入する — ¥3,300</a>
+  <div class="badges">
+    <span>国内製造 Made in Japan</span>
+    <span>厳選成分配合</span>
+    <span>Amazonでお買い求めいただけます</span>
+  </div>
+</section>
+
 <section class="contact">
-  <h2>CONTACT</h2>
-  <p style="margin-bottom:20px;">お問い合わせは公式LINEからお願いいたします。</p>
+  <div class="sec-head">
+    <p class="label">Contact</p>
+    <h2 class="serif">お問い合わせ</h2>
+  </div>
+  <p style="margin-bottom:24px;">お問い合わせは公式LINEからお願いいたします。</p>
   <img src="line-qr.jpg" alt="hopen 公式LINE QRコード">
-  <p style="margin-top:12px; font-weight:600;">hopen 公式LINE</p>
+  <p style="margin-top:14px; font-weight:600;">hopen 公式LINE</p>
   <p class="hours">受付時間：平日 10:00〜17:00</p>
 </section>
 
 <footer>
-  <p>&copy; Beverich Inc.</p>
+  <div class="logo serif">HOPEN</div>
+  <p>肌を整える朝を。たった10秒で完了する新しいスキンケア体験。</p>
+  <p class="copy">&copy; 2026 Beverich Inc.</p>
 </footer>
 </body>
 </html>
